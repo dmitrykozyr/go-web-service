@@ -1,0 +1,88 @@
+# Версия АПИ
+apiVersion: apps/v1
+
+# Тип АПИ
+kind: Deployment
+
+metadata:
+  name: go-web-service
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      # Указываем, какие Pod относятся к этому Deployment
+      app: go-web-service
+
+  template:
+    metadata:
+      labels:
+        app: go-web-service
+
+    spec:
+      containers:
+        - name: go-web-service
+
+          # Имя аккаунта и docker-образа из DockerHub
+          image: dockeredukozyr/go-service:1.1
+
+          # ====================================================================
+          # Настройка, когда НЕ храним конфиги и секреты в файлах configmap.yaml, secret.yaml
+          #ports:
+            # На каком порту приложение принимает подключение внутри контейнера,
+            # не из браузера (настраивается отдельно)
+            #- containerPort: 8080
+
+          # Переменные окружения
+          #env:
+            #- name: PORT
+            #  value: "8080"
+
+            #- name: APP_MODE
+            #  value: "production"
+
+          # ====================================================================
+          # Настройка, когда храним конфиги и секреты в файлах configmap.yaml, secret.yaml
+          ports:
+            - name: http
+              containerPort: 8080
+
+          envFrom:
+            # Подключаем configmap.yaml, указав его имя
+            - configMapRef:
+                name: go-web-service-config
+
+            # Подключаем secret.yaml, указав его имя
+            - secretRef:
+                name: go-web-service-sercret
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            # Задержка перед первой проверкой
+            initialDelaySeconds: 3
+            # Интервал между проверками
+            periodSeconds: 5
+            # Сколько ждать ответа
+            timeoutSeconds: 2
+            # Сколько нужно неудачных попыток, чтобы проверка считалась неудачной
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

@@ -1,0 +1,33 @@
+# Пропишем у Service постоянные адрес внутри кластера
+apiVersion: v1
+
+kind: Service
+
+metadata:
+  name: go-web-service
+
+spec:
+  #type: ClusterIP    # Сервис будет доступен внутри кластера
+  type: NodePort
+  #type: LoadBalancer
+
+  selector:
+    # По этой метке Service определит, к каким Pods направлять запросы
+    # Должна совпадатьс меткой в Deployment
+    app: go-web-service
+
+  # Будем обращаться к Service на порт 80,
+  # а он будет направлять запросы к одной из доступных копий приложения на порт 8080
+  ports:
+    # Настроим передачу трафика по TCP
+    - name: http
+      protocol: TCP
+
+      # Порт Service
+      port: 80
+
+      # Порт нашего приложения внутри Pod
+      targetPort: 8080
+
+      # Пишем эту строку, только если "type: NodePort"
+      nodePort: 30080

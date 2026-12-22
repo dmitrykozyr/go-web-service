@@ -1,0 +1,11 @@
+apiVersion: v1
+
+kind: ConfigMap
+
+metadata:
+  name: go-web-service-config
+
+data:
+  # Здесь все записываем как строки, в кавычках
+  PORT: "8080"
+  APP_MODE: "production"
