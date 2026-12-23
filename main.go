@@ -359,7 +359,8 @@ func main() {
 // Создаем и заполняем .gitignore
 // Пушим проект в GitHub
 // Создаем токен (Generate access token (classic)) на странице https://github.com/settings/tokens,
-// где галочкой отмечаем "repo" и все дочерние элементы
+// где галочкой отмечаем "repo" и все дочерние элементы,
+// у permissions выбираем "Repo Read $ Write"
 
 // В DockerHub созадим токен https://app.docker.com/accounts/dockeredukozyr/settings/personal-access-tokens
 // - Name = github-actions-go-service
@@ -374,4 +375,20 @@ func main() {
 // - DOCKERHUB_TOKEN: созданный выше токен
 
 // Создадим Workflow
-// Создадаим папку .github/wokflows и в ней файл docker-publish.yaml
+// Создадаим папку .github/workflows и в ней файл docker-publish.yaml
+// Заполняем его и пушим в GitHub
+// Здесь должен запуститься workflow https://github.com/dmitrykozyr/go-web-service/actions/
+// В DockerHub Должны появиться два образа: latest и еще один https://hub.docker.com/r/dockeredukozyr/go-web-service/tags
+
+// Теперь образ опубликован, но Deployment еще используе прежнюю версию
+// Смотрим ID успешного комита:
+// git rev-parse HEAD
+// kubectl set image deployment/go-web-service go-web-service=[логин DockerHub]/go-web-service:[номер коммита из предыдущей команды]
+// После этого Deployment создаст новые Pods с указанным образом
+
+// Проверим приложение
+// kubectl port-forward service/go-web-service 8080:80
+// В браузере http://localhost:8080/health
+// Теперь это работает через CICD
+// Проект в GitHub проверяется, собирается и образ публикуется в DockerHub,
+// обновление по тегу компонента
