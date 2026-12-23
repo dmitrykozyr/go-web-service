@@ -334,7 +334,8 @@ func main() {
 // Каждая копия приложения использует процессор и оперативную память
 // Для этого есть параметры:
 // - requests - запрос ресурсов
-//   Если под другие Pods уже распределены ресурсы и нет места для нового запроса - Kubernetes не сможет размечтить новый Pod
+//   Если под другие Pods уже распределены ресурсы и нет места для нового запроса,
+//   Kubernetes не сможет размечтить новый Pod
 // - limits - сколько ресурсов разрешено использовать
 //   При превышении лимита ограничивается процессорное время
 //	 При превышении лимита памяти контейнер может быть остановлен
@@ -357,3 +358,20 @@ func main() {
 // В GitHub создаем новый public репозиторий с именем go-web-service
 // Создаем и заполняем .gitignore
 // Пушим проект в GitHub
+// Создаем токен (Generate access token (classic)) на странице https://github.com/settings/tokens,
+// где галочкой отмечаем "repo" и все дочерние элементы
+
+// В DockerHub созадим токен https://app.docker.com/accounts/dockeredukozyr/settings/personal-access-tokens
+// - Name = github-actions-go-service
+// - Expiration date = None
+// - Access permissions = Repo Public Read-only
+// Копируем токен
+
+// В GitHub переходим в настройки секретов репозитория
+// https://github.com/dmitrykozyr/go-web-service/settings/secrets/actions
+// Жмем "New repository secret" и добавляем две переменные:
+// - DOCKERHUB_USERNAME: логин DockerHub
+// - DOCKERHUB_TOKEN: созданный выше токен
+
+// Создадим Workflow
+// Создадаим папку .github/wokflows и в ней файл docker-publish.yaml
