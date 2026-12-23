@@ -18,6 +18,7 @@ jobs:
     # GitHub создаст отдельную виртуальную машину для выполнения job
     runs-on: ubuntu-latest
     
+    # Шаги идут последовательно
     steps:
       # Получаем файлы проекта на виртуальную машину
       - name: Get repository code
@@ -30,7 +31,7 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      # Запусаем проверки Go-проекта
+      # Запусаем тесты в Go-проекте, если они есть
       - name: Run Go tests
         run: go test ./...
 
