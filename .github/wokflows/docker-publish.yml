@@ -48,7 +48,7 @@ jobs:
 
       # Собираем образ по Dockerfile в корне проекта
       # и отправляем его в DockerHub
-      - nam: Build and push image
+      - name: Build and push image
         uses: docker/build-push-action@v7
         with:
           context: .
